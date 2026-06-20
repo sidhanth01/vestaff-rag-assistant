@@ -1,6 +1,6 @@
 # Vestaff RAG Assistant
 
-A production-inspired Retrieval-Augmented Generation (RAG) application built using **FastAPI**, **LangChain**, **FAISS**, **Groq Llama 3.3**, **SQLite**, and **Streamlit**.
+A production-grade Retrieval-Augmented Generation (RAG) application built using **FastAPI**, **LangChain**, **FAISS**, **Groq Llama 3.3**, **SQLite**, and **Streamlit**.
 
 The application answers questions strictly from the uploaded AWS Customer Agreement by retrieving the most relevant document chunks using semantic search and generating grounded responses using a Large Language Model (LLM).
 
@@ -20,9 +20,6 @@ The application answers questions strictly from the uploaded AWS Customer Agreem
 - Retrieved context (citation UI)
 - Chat history
 - Health check endpoint
-- Automatic document ingestion
-- Modular project architecture
-- Clean dark-themed UI
 
 ---
 
@@ -143,8 +140,8 @@ vestaff-rag/
 ## Clone Repository
 
 ```bash
-git clone <repository-url>
-cd vestaff-rag
+git clone 
+cd vestaff-rag-assistant
 ```
 
 ---
