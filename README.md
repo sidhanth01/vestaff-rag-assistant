@@ -140,7 +140,7 @@ vestaff-rag/
 ## Clone Repository
 
 ```bash
-git clone 
+git clone https://github.com/sidhanth01/vestaff-rag-assistant.git
 cd vestaff-rag-assistant
 ```
 
@@ -286,95 +286,6 @@ Returns
 - Failed Questions
 
 ---
-
-# Analytics Dashboard
-
-The application maintains analytics for every query.
-
-Tracked metrics include:
-
-- Total Questions
-- Successful Responses
-- Failed Responses
-- Average Latency
-- Success Rate (%)
-- Response Time
-
-Analytics are calculated from the SQLite database and displayed in the Streamlit interface.
-
----
-
-# Prompt Engineering
-
-The application uses a carefully designed prompt to ensure that the LLM answers **only from the retrieved document context**.
-
-Prompt objectives:
-
-- Restrict the model to retrieved context
-- Prevent hallucinations
-- Return a standard fallback response when information is unavailable
-- Produce concise and professional answers
-- Preserve important conditions and exceptions from the document
-
----
-
-# Retrieval Strategy
-
-The application uses semantic retrieval with FAISS.
-
-Pipeline:
-
-1. Convert user question into an embedding.
-2. Search the FAISS vector database.
-3. Retrieve Top-K most relevant chunks.
-4. Construct the prompt using retrieved chunks.
-5. Generate the final answer.
-
-Current configuration:
-
-| Parameter | Value |
-|-----------|-------|
-| Chunk Size | 500 |
-| Chunk Overlap | 100 |
-| Top K | 4 |
-| Max Context Chunks | 4 |
-
----
-
-# Embedding Model
-
-Sentence Transformer:
-
-```
-sentence-transformers/all-MiniLM-L6-v2
-```
-
-Reason for selection:
-
-- Fast inference
-- Lightweight
-- Strong semantic similarity performance
-- Excellent retrieval quality for RAG applications
-
----
-
-# LLM
-
-Groq API
-
-Model:
-
-```
-llama-3.3-70b-versatile
-```
-
-Configuration:
-
-| Parameter | Value |
-|-----------|-------|
-| Temperature | 0.2 |
-| Max Tokens | 512 |
-
 ---
 
 # Database Logging
@@ -398,126 +309,6 @@ This enables:
 - Latency tracking
 - Success rate calculation
 - Future evaluation and debugging
-
----
-
-# Evaluation Metrics
-
-Although this project focuses on retrieval and response generation, the following metrics are commonly used to evaluate production-grade RAG systems.
-
-## Retrieval Metrics
-
-### Context Precision
-
-Measures how many retrieved chunks are actually relevant.
-
-Higher is better.
-
----
-
-### Context Recall
-
-Measures whether the retrieval system successfully retrieved the information required to answer the question.
-
-Higher is better.
-
----
-
-### Retrieval Hit Rate
-
-Percentage of queries where at least one relevant chunk is retrieved.
-
----
-
-### Mean Reciprocal Rank (MRR)
-
-Evaluates how highly the first relevant retrieved chunk is ranked.
-
-Higher is better.
-
----
-
-### Recall@K
-
-Measures whether the correct chunk appears within the top K retrieved results.
-
----
-
-## Generation Metrics
-
-### Faithfulness
-
-Measures whether the generated answer is fully supported by the retrieved context.
-
----
-
-### Answer Relevancy
-
-Measures how well the generated answer addresses the user's question.
-
----
-
-### Context Utilization
-
-Measures how effectively the retrieved context contributes to the generated answer.
-
----
-
-### Hallucination Rate
-
-Percentage of generated answers containing information not present in the retrieved context.
-
-Lower is better.
-
----
-
-## System Metrics
-
-- Average Response Time
-- Success Rate
-- Failed Requests
-- Total Queries
-- Database Growth
-- API Latency
-
----
-
-# User Interface
-
-The Streamlit interface provides:
-
-- Dark theme
-- Chat-style conversation layout
-- Source attribution
-- Retrieved context display
-- Performance metrics
-- Persistent chat history during the session
-
----
-
-# Screenshots
-
-## Home Screen
-
-_Add screenshot here_
-
----
-
-## Answer Generation
-
-_Add screenshot here_
-
----
-
-## Retrieved Context
-
-_Add screenshot here_
-
----
-
-## Analytics
-
-_Add screenshot here_
 
 ---
 
@@ -555,21 +346,6 @@ Current limitations include:
 
 ---
 
-# Demo
-
-The demonstration includes:
-
-1. Document ingestion
-2. Backend startup
-3. Frontend startup
-4. Asking questions about the document
-5. Viewing retrieved context
-6. Viewing source attribution
-7. Viewing analytics
-8. Query logging in SQLite
-
----
-
 # Testing Questions
 
 Example questions used for testing:
@@ -587,51 +363,10 @@ Example questions used for testing:
 
 ---
 
-# Security Considerations
-
-- API keys are stored using environment variables.
-- Sensitive configuration is excluded from version control.
-- User inputs are validated using Pydantic.
-- Answers are grounded using retrieved context to reduce hallucinations.
-
----
-
-# License
-
-This project was developed as part of the Vestaff AI Engineer Assessment.
-
-The project is intended for educational and evaluation purposes.
-
----
-
 # Author
 
 **Sidhanth L**
 
 AI / ML Engineer
 
-GitHub: _Add your GitHub profile_
-
 LinkedIn: _Add your LinkedIn profile_
-
----
-
-## Acknowledgements
-
-This project utilizes the following open-source technologies:
-
-- FastAPI
-- Streamlit
-- LangChain
-- FAISS
-- Sentence Transformers
-- Hugging Face
-- Groq
-- SQLite
-- Pydantic
-
----
-
-## Conclusion
-
-This project demonstrates the implementation of a Retrieval-Augmented Generation (RAG) system capable of answering document-specific questions through semantic search and grounded response generation. The solution integrates modern AI components, including vector search, prompt engineering, LLM inference, analytics, and persistent logging, while maintaining a modular architecture suitable for future extensions and production-oriented enhancements.
